@@ -5,6 +5,10 @@ on:
   # pull request, so only a run on main saves a cache every PR can restore.
   push:
     branches: [main]
+  # Refresh GitHub Actions' 7-day cache LRU TTL so infrequent commits don't
+  # cold-download ~2.9 GiB of ML wheels from Cloudsmith.
+  schedule:
+    - cron: "0 6 */5 * *"
 jobs:
   pytest:
     name: Run pytest and check min coverage threshold (80%)
@@ -41,6 +45,7 @@ jobs:
       # exact locked versions with their hashes and let pip install them
       # through the configured index (PIP_INDEX_URL); nothing is re-resolved.
       - name: Install Dependencies
+        if: github.event_name != 'schedule'
         run: |
           python -m pip install poetry==1.5.1 poetry-plugin-export
           poetry export --with dev --format requirements.txt --output "$RUNNER_TEMP/requirements.txt"
@@ -52,6 +57,8 @@ jobs:
       # Run Test
       # ----------------
       - name: Run pytest
+        if: github.event_name != 'schedule'
         run: poetry run pytest --cov=./ --cov-report=term
       - name: Check Coverage
+        if: github.event_name != 'schedule'
         run: poetry run coverage report --fail-under=80

@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: poetry.lock
       - name: Install ruff
         run: python -m pip install ruff==0.3.5
       - name: Lint
