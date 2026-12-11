@@ -14,6 +14,11 @@ LLM Finetuning toolkit is a config-based CLI tool for launching a series of LLM 
 
 ## Installation
 
+Python 3.10 or later is required. The temporary `meteorjson-orjson` compatibility
+shim protects transitive `orjson` imports when Python processes site startup files.
+Runtimes that skip site initialization (for example `python -S`) do not load the
+shim automatically and must not be used until they provide equivalent protection.
+
 ### [pipx](https://pipx.pypa.io/stable/) (recommended)
 
 [pipx](https://pipx.pypa.io/stable/) installs the package and dependencies in a separate virtual environment

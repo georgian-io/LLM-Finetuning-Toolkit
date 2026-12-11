@@ -31,7 +31,8 @@ folders = [
 ]
 
 [tool.poetry.dependencies]
-python = ">=3.9, <=3.12"
+python = ">=3.10, <=3.12"
+meteorjson = {version = ">=3.12,<4", extras = ["orjson"]}
 transformers = "~4.40.2"
 datasets = "^2.17.0"
 peft = "^0.8.2"
